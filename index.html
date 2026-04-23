@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Простая страница</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .counter {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .counter-value {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-increment {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-increment:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-decrement {
+            background: #f093fb;
+            color: white;
+        }
+
+        .btn-decrement:hover {
+            background: #d77fe8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(240, 147, 251, 0.4);
+        }
+
+        .btn-reset {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background: #ee5a52;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .input-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .output {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            min-height: 50px;
+            color: #333;
+            font-size: 18px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Интерактивная страница</h1>
+        
+        <div class="counter">
+            <p>Счётчик:</p>
+            <div class="counter-value" id="counterValue">0</div>
+            <div class="buttons">
+                <button class="btn-increment" onclick="increment()">➕ Увеличить</button>
+                <button class="btn-decrement" onclick="decrement()">➖ Уменьшить</button>
+                <button class="btn-reset" onclick="reset()">🔄 Сброс</button>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <input 
+                type="text" 
+                id="textInput" 
+                placeholder="Введите текст..."
+                onkeyup="updateOutput()"
+            >
+            <div class="output" id="output">Ваш текст появится здесь</div>
+        </div>
+    </div>
+
+    <script>
+        let counter = 0;
+
+        function increment() {
+            counter++;
+            updateCounter();
+        }
+
+        function decrement() {
+            counter--;
+            updateCounter();
+        }
+
+        function reset() {
+            counter = 0;
+            updateCounter();
+        }
+
+        function updateCounter() {
+            const counterElement = document.getElementById('counterValue');
+            counterElement.textContent = counter;
+            
+            // Add animation effect
+            counterElement.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                counterElement.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        function updateOutput() {
+            const input = document.getElementById('textInput');
+            const output = document.getElementById('output');
+            
+            if (input.value.trim() === '') {
+                output.textContent = 'Ваш текст появится здесь';
+            } else {
+                output.textContent = input.value;
+            }
+        }
+
+        // Add smooth transition to counter
+        document.getElementById('counterValue').style.transition = 'transform 0.2s ease';
+    </script>
+</body>
+</html>
